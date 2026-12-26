@@ -1,0 +1,10 @@
+{
+  "name": "Sing It First",
+  "short_name": "Sing It First",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10101b",
+  "theme_color": "#10101b",
+  "description": "Beat the buzz. Own the song.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}

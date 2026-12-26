@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10101b">
+<meta name="description" content="Sing It First — Beat the buzz. Own the song.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Sing It First</title>
+<style>
+:root{color-scheme:dark;--bg:#10101b;--panel:#1b1b2b;--muted:#aaaac0;--pink:#ff3f9b;--cyan:#36e4e6;--yellow:#ffe16b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#242044,var(--bg) 55%);color:#fff;font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(760px,100%);margin:auto;padding:22px 16px 50px}
+header{text-align:center;padding:18px 0 22px}h1{font-size:clamp(2.1rem,9vw,4rem);line-height:.95;margin:0;letter-spacing:-2px;font-weight:950}h1 span{color:var(--pink)}.tag{color:var(--cyan);font-weight:700;letter-spacing:1px;margin:12px 0 0}
+.panel{background:rgba(27,27,43,.94);border:1px solid #393650;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0004}
+h2{font-size:1.15rem;margin:0 0 14px}h3{margin:0 0 8px}.muted{color:var(--muted);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button,select,input{font:inherit}button{border:0;border-radius:14px;padding:13px 15px;background:#34324c;color:#fff;font-weight:800;cursor:pointer}
+button.primary{background:linear-gradient(100deg,var(--pink),#9b55ff);width:100%;font-size:1.05rem}
+button.active{outline:2px solid var(--cyan);background:#25434b}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.tabs{display:flex;gap:8px}.tabs button{flex:1}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #4a4763;background:#11111d;color:white;margin:6px 0 12px}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.pill{display:inline-block;border-radius:30px;padding:5px 10px;background:#302d48;color:var(--cyan);font-size:.8rem;font-weight:800}
+.bigword{font-size:clamp(1.8rem,8vw,3.1rem);font-weight:950;text-align:center;color:var(--yellow);padding:24px 5px}
+.score{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #393650}
+.hidden{display:none!important}.notice{background:#29253d;border-left:3px solid var(--cyan);padding:10px 12px;border-radius:8px;font-size:.9rem}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+@media(max-width:420px){main{padding:15px 12px}.panel{padding:15px}.grid{gap:8px}button{padding:12px 9px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>SING IT <span>FIRST</span></h1><p class="tag">BEAT THE BUZZ. OWN THE SONG.</p></header>
+
+<section class="panel">
+<h2>Set up your game</h2>
+<div class="row"><div><label for="gameMode" class="muted">Game style</label><select id="gameMode"><option>Solo players</option><option>Teams</option></select></div><div><label for="category" class="muted">Song category</label><select id="category"><option value="mixed">Mixed bag</option><option value="family">Family friendly</option><option value="8090">80s &amp; 90s</option><option value="party">Party anthems</option></select></div></div>
+<label for="playerName" class="muted">Add a player or team</label>
+<div class="row"><input id="playerName" placeholder="Enter a name" maxlength="24"><button id="addPlayer">Add</button></div>
+<div id="players" class="muted">No players added yet.</div>
+</section>
+
+<section class="panel">
+<div class="tabs"><button id="hostTab" class="active">Host view</button><button id="playerTab">Player view</button></div>
+<div id="hostView">
+<h2 style="margin-top:16px">Host controls</h2>
+<p class="muted">Reveal a prompt, then let everyone race to buzz in and sing a song that fits.</p>
+<div id="prompt" class="bigword">Ready?</div>
+<button class="primary" id="newPrompt">GET A PROMPT</button>
+<div class="grid" style="margin-top:10px"><button id="resetBuzz">Reset buzzer</button><button id="clearScores">Clear scores</button></div>
+</div>
+<div id="playerView" class="hidden">
+<h2 style="margin-top:16px">Player buzzer</h2>
+<p class="muted">In this prototype, everyone shares this screen. Real phone-to-phone play comes later.</p>
+<button class="primary" id="buzz">BUZZ IN!</button>
+<p id="buzzStatus" class="notice">Waiting for the first buzz…</p>
+</div>
+</section>
+
+<section class="panel">
+<h2>Who's winning?</h2>
+<div id="leaderboard" class="muted">Add players to start the leaderboard.</div>
+<p class="muted">The party decides whether the answer counts. The host can award a point.</p>
+<div class="row"><select id="scorePlayer"><option value="">Choose player</option></select><button id="award">Award 1 point</button></div>
+</section>
+
+<section class="panel">
+<h2>Coming in future builds</h2>
+<div class="grid"><span class="pill">QR join codes</span><span class="pill">Live multiplayer</span><span class="pill">Team battles</span><span class="pill">Bonus rounds</span></div>
+<p class="muted">This is an early preview, not a live multiplayer game. Scores and players stay on this device and reset when the page is refreshed.</p>
+</section>
+<footer>Sing It First · Early prototype</footer>
+</main>
+<script>
+const prompts={
+mixed:["A song with a colour in the title","A song that makes people dance","A song with a girl's name in it","A song from a film","A song everyone knows the chorus to","A song with an animal in the title"],
+family:["A song from a Disney film","A song about friendship","A song with a happy feel","A song from a children's film","A song with an animal in the title"],
+"8090":["A one-hit wonder from the 90s","A classic 80s power ballad","A song with a dance routine","A boyband or girlband hit","A song from the 90s"],
+party:["A song that fills the dance floor","A classic party singalong","A song with a big chorus","A guilty pleasure anthem","A song people shout along to"]
+};
+let people=[],scores={},buzzed=false;
+const $=id=>document.getElementById(id);
+function render(){
+$("players").textContent=people.length?people.join(" · "):"No players added yet.";
+$("leaderboard").innerHTML=people.length?people.slice().sort((a,b)=>(scores[b]||0)-(scores[a]||0)).map((p,i)=>`<div class="score"><span>${i+1}. ${escapeHtml(p)}</span><strong>${scores[p]||0}</strong></div>`).join(""):"Add players to start the leaderboard.";
+$("scorePlayer").innerHTML='<option value="">Choose player</option>'+people.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("addPlayer").onclick=()=>{let n=$("playerName").value.trim();if(n&&!people.includes(n)){people.push(n);scores[n]=0;$("playerName").value="";render();}};
+$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")$("addPlayer").click();});
+$("newPrompt").onclick=()=>{let a=prompts[$("category").value],p=a[Math.floor(Math.random()*a.length)];$("prompt").textContent=p;buzzed=false;$("buzzStatus").textContent="Waiting for the first buzz…";};
+$("buzz").onclick=()=>{if(!buzzed){buzzed=true;$("buzzStatus").textContent="First buzz! Decide who got in first."; }else $("buzzStatus").textContent="Someone has already buzzed in!";};
+$("resetBuzz").onclick=()=>{buzzed=false;$("buzzStatus").textContent="Buzzer reset. Ready!";};
+$("award").onclick=()=>{let p=$("scorePlayer").value;if(p){scores[p]=(scores[p]||0)+1;render();}};
+$("clearScores").onclick=()=>{people.forEach(p=>scores[p]=0);render();};
+$("hostTab").onclick=()=>{ $("hostView").classList.remove("hidden");$("playerView").classList.add("hidden");$("hostTab").classList.add("active");$("playerTab").classList.remove("active");};
+$("playerTab").onclick=()=>{ $("playerView").classList.remove("hidden");$("hostView").classList.add("hidden");$("playerTab").classList.add("active");$("hostTab").classList.remove("active");};
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
