@@ -1,117 +1,63 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090d18">
-<meta name="description" content="Sing It First — Beat the buzz. Own the song.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Sing It First</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>Sing It First</title>
 <style>
-:root{--bg:#090d18;--panel:#121a2b;--panel2:#18243a;--ink:#f5f7ff;--muted:#aab5cb;--pink:#ff4fa3;--cyan:#55e6ef;--lime:#b7f36b;--gold:#ffd166;--line:#2a3852;--danger:#ff7272}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#23345c 0,transparent 35%),var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-header{padding:22px 16px 12px;text-align:center}h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1;margin:8px 0;color:var(--ink);letter-spacing:-.05em}h1 span{color:var(--pink)}.tag{color:var(--cyan);font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
-main{width:min(760px,100%);margin:auto;padding:10px 14px 40px}.panel{background:linear-gradient(145deg,var(--panel),#0f1727);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 14px 40px #0003}
-h2{font-size:1.15rem;margin:0 0 12px}h3{margin:0 0 8px;font-size:1rem}.muted,.hint{color:var(--muted)}.hint{font-size:.85rem}
-label{display:block;font-weight:700;font-size:.88rem;margin:12px 0 6px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--line);background:#0b1220;color:var(--ink);border-radius:12px;padding:12px}
-button{border:0;border-radius:13px;padding:12px 15px;font-weight:800;cursor:pointer;color:#08101b;background:var(--cyan);min-height:44px}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:linear-gradient(90deg,var(--cyan),#8af4d4)}.pink{background:var(--pink);color:white}.lime{background:var(--lime)}.gold{background:var(--gold)}.ghost{background:#26334b;color:var(--ink);border:1px solid #3a4b68}.danger{background:#4a202c;color:#ffd7dc;border:1px solid #87384a}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid.three{grid-template-columns:repeat(3,1fr)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}
-.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1}.tabs button.active{outline:2px solid var(--pink);background:#34233c;color:white}
-.hidden{display:none!important}.pill{display:inline-block;border:1px solid var(--line);background:#202c43;color:var(--muted);border-radius:99px;padding:4px 9px;font-size:.75rem;font-weight:800}.easy{color:var(--lime)}.medium{color:var(--gold)}.hard{color:#ff8da8}
-.challenge{background:linear-gradient(135deg,#202b47,#172036);border:1px solid #435477;border-radius:18px;padding:20px;text-align:center;margin:12px 0}.challenge .category{color:var(--cyan);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:900}.challenge .prompt{font-size:clamp(1.5rem,6vw,2.35rem);font-weight:900;line-height:1.1;margin:12px 0}.points{color:var(--gold);font-weight:900}
-.player-list{display:grid;gap:8px}.player{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#0d1525;border:1px solid var(--line);border-radius:12px}.player.frozen{opacity:.48}.player .name{font-weight:800}.player small{display:block;color:var(--muted)}.score{font-size:1.15rem;font-weight:900;color:var(--lime)}
-.buzzbtn{width:100%;font-size:1.25rem;padding:18px;background:linear-gradient(90deg,var(--pink),#ff8b72);color:white}.status{padding:10px 12px;border-radius:12px;background:#0c1423;border:1px solid var(--line);margin:10px 0}.status strong{color:var(--cyan)}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{width:100%}
-hr{border:0;border-top:1px solid var(--line);margin:16px 0}.foot{text-align:center;color:var(--muted);font-size:.78rem;padding:18px}
-@media(min-width:600px){main{padding-top:18px}.panel{padding:22px}.grid.players{grid-template-columns:1fr 1fr}}
-</style>
-</head>
-<body>
-<header><div class="tag">The party game where the quickest voice wins</div><h1>SING IT <span>FIRST</span></h1><div class="tag">Beat the buzz. Own the song.</div></header>
-<main>
-<section class="panel" id="setup">
-<h2>Set up your game</h2>
-<div class="grid">
-<div><label for="mode">Playing as</label><select id="mode"><option value="solo">Individual players</option><option value="teams">Teams</option></select></div>
-<div><label for="category">Challenge category</label><select id="category"><option value="Random">🎲 Random category</option></select></div>
-<div><label for="difficulty">Difficulty</label><select id="difficulty"><option value="Any">Any difficulty</option><option value="Easy">Easy · 1 point</option><option value="Medium">Medium · 2 points</option><option value="Hard">Hard · 3 points</option></select></div>
-<div><label for="rounds">Rounds (optional)</label><select id="rounds"><option value="0">Play until you stop</option><option value="5">5 rounds</option><option value="10">10 rounds</option><option value="15">15 rounds</option></select></div>
-</div>
-<label for="playerName">Add a player or team</label>
-<div class="row"><input id="playerName" maxlength="24" placeholder="e.g. Ryan or Team Rocket"><button class="fit" id="addPlayer">Add</button></div>
-<p class="hint">Add at least two players or teams. In team mode, enter each team name.</p>
-<div id="setupPlayers" class="player-list"></div>
-<div class="row" style="margin-top:14px"><button class="primary" id="startGame">Start game</button><button class="ghost" id="clearPlayers">Clear players</button></div>
-</section>
-
-<section id="game" class="hidden">
-<div class="tabs"><button id="hostTab" class="active">Host</button><button id="playerTab">Player buzzer</button></div>
-<section class="panel">
-<div class="row"><div><h2 style="margin:0">Current challenge</h2><div class="hint" id="roundLabel">Round 1</div></div><button class="ghost fit" id="newChallenge">New challenge</button></div>
-<div class="challenge"><div class="category" id="challengeCategory">Category</div><div class="prompt" id="challengePrompt">Your prompt</div><div><span class="pill" id="challengeDifficulty">EASY</span> <span class="points" id="challengePoints">1 POINT</span></div></div>
-<div class="status" id="gameStatus">Waiting for the first buzz.</div>
-<div id="hostView">
-<h3>Host controls</h3>
-<label for="winnerSelect">Player who buzzed first</label><select id="winnerSelect"></select>
-<div class="actions"><button class="lime" id="correctBtn">Correct — award points</button><button class="danger" id="wrongBtn">Incorrect — freeze player</button></div>
-<p class="hint">The host decides whether the song matches. Points are only awarded after the host approves it.</p>
-<div class="row"><button class="ghost" id="endRound">End round</button><button class="ghost" id="resetRound">Reset round</button></div>
-</div>
-<div id="playerView" class="hidden">
-<h3>Player buzzer</h3>
-<label for="buzzPlayer">Choose your name</label><select id="buzzPlayer"></select>
-<button class="buzzbtn" id="buzzBtn">BUZZ IN! 🎤</button>
-<p class="hint">This prototype runs on one device. Pass the phone around or let the host select the first player who buzzes. Real multi-phone buzzer sync comes later.</p>
-</div>
-</section>
-<section class="panel"><div class="row"><h2 style="margin:0">Leaderboard</h2><button class="ghost fit" id="backSetup">Game setup</button></div><div id="leaderboard" class="player-list"></div><hr><div class="row"><button class="ghost" id="resetScores">Reset scores</button><button class="danger" id="newGame">New game</button></div></section>
-</section>
-<div class="foot">Sing It First · Original challenge prompts · Play fair, sing loud.</div>
-</main>
+:root{--bg:#090d18;--panel:#121a2b;--ink:#f5f7ff;--muted:#aab5cb;--pink:#ff4fa3;--cyan:#55e6ef;--lime:#b7f36b;--gold:#ffd166;--line:#2a3852}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#23345c,transparent 35%),var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}header{text-align:center;padding:22px 16px 12px}.tag{color:var(--cyan);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1;margin:8px 0}h1 span{color:var(--pink)}main{width:min(760px,100%);margin:auto;padding:10px 14px 40px}.panel{background:linear-gradient(145deg,var(--panel),#0f1727);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}h2{font-size:1.15rem;margin:0 0 12px}.hint,.muted{color:var(--muted);font-size:.85rem}label{display:block;font-weight:700;font-size:.88rem;margin:12px 0 6px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--line);background:#0b1220;color:var(--ink);border-radius:12px;padding:12px}button{border:0;border-radius:13px;padding:12px 15px;font-weight:800;cursor:pointer;color:#08101b;background:var(--cyan);min-height:44px}button:disabled{opacity:.4}.primary{background:linear-gradient(90deg,var(--cyan),#8af4d4)}.lime{background:var(--lime)}.ghost{background:#26334b;color:var(--ink);border:1px solid #3a4b68}.pink{background:var(--pink);color:white}.danger{background:#4a202c;color:#ffd7dc}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}.hidden{display:none!important}.pill{display:inline-block;border:1px solid var(--line);background:#202c43;border-radius:99px;padding:4px 9px;font-size:.75rem;font-weight:800}.easy{color:var(--lime)}.medium{color:var(--gold)}.hard{color:#ff8da8}.challenge{background:linear-gradient(135deg,#202b47,#172036);border:1px solid #435477;border-radius:18px;padding:20px;text-align:center;margin:12px 0}.category{color:var(--cyan);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:900}.prompt{font-size:clamp(1.5rem,6vw,2.35rem);font-weight:900;line-height:1.1;margin:12px 0}.points,.score{color:var(--lime);font-weight:900}.player-list{display:grid;gap:8px}.player{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#0d1525;border:1px solid var(--line);border-radius:12px}.status{padding:10px 12px;border-radius:12px;background:#0c1423;border:1px solid var(--line);margin:10px 0}.status strong{color:var(--cyan)}.tabs,.actions{display:flex;gap:8px}.tabs button,.actions button{flex:1}.tabs .active{outline:2px solid var(--pink);background:#34233c;color:white}.buzzbtn{width:100%;font-size:1.25rem;padding:18px;background:linear-gradient(90deg,var(--pink),#ff8b72);color:white}.winner{text-align:center;padding:24px 8px}.cup{font-size:4rem}.winner h2{font-size:2rem;color:var(--gold)}hr{border:0;border-top:1px solid var(--line);margin:16px 0}.foot{text-align:center;color:var(--muted);font-size:.78rem;padding:18px}@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="tag">The family-friendly party singing game</div><h1>SING IT <span>FIRST</span></h1><div class="tag">Beat the buzz. Own the song.</div></header><main>
+<section class="panel" id="setup"><h2>Set up your game</h2><div class="grid">
+<div><label>Playing as</label><select id="mode"><option>Individual players</option><option>Teams</option></select></div>
+<div><label>Challenge category</label><select id="category"><option>Random</option></select></div>
+<div><label>Difficulty</label><select id="difficulty"><option>Any</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+<div><label>How do you want to win?</label><select id="winMode"><option value="rounds">Set number of rounds</option><option value="score">First to target score</option></select></div>
+<div id="roundWrap"><label>Number of rounds</label><select id="rounds"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+<div id="targetWrap" class="hidden"><label>Target score</label><select id="target"><option>10</option><option selected>20</option><option>30</option><option>50</option><option value="custom">Custom</option></select><input id="customTarget" class="hidden" type="number" min="1" max="999" placeholder="Enter target score" style="margin-top:8px"></div></div>
+<label>Add a player or team</label><div class="row"><input id="playerName" maxlength="24" placeholder="e.g. Alex or Team Rocket"><button class="fit" id="add">Add</button></div><p class="hint">Add at least two players or teams.</p><div id="setupPlayers" class="player-list"></div><div class="row" style="margin-top:14px"><button class="primary" id="start">Start game</button><button class="ghost" id="clear">Clear players</button></div></section>
+<section id="game" class="hidden"><div class="tabs"><button id="hostTab" class="active">Host</button><button id="playerTab">Player buzzer</button></div><section class="panel"><div class="row"><div><h2>Current challenge</h2><div class="hint" id="roundLabel"></div></div><button class="ghost fit" id="next">Next challenge</button></div><div class="challenge"><div class="category" id="cat"></div><div class="prompt" id="prompt"></div><span class="pill" id="diff"></span> <span class="points" id="pts"></span></div><div class="status" id="status">Waiting for the first buzz.</div>
+<div id="hostView"><label>Player who buzzed first</label><select id="winner"></select><div class="actions"><button class="lime" id="correct">Correct — award points</button><button class="danger" id="wrong">Incorrect — freeze player</button></div><p class="hint">Host decides whether the song matches. Points are only awarded after approval.</p><div class="actions"><button class="ghost" id="end">End round</button><button class="ghost" id="reset">Reset round</button></div></div>
+<div id="playerView" class="hidden"><label>Choose your name</label><select id="buzzPlayer"></select><button class="buzzbtn" id="buzz">BUZZ IN! 🎤</button><p class="hint">Single-device prototype. Real multi-phone buzzer sync comes later.</p></div></section>
+<section class="panel"><div class="row"><h2>Leaderboard</h2><button class="ghost fit" id="back">Game setup</button></div><div id="board" class="player-list"></div><hr><div class="actions"><button class="ghost" id="resetScores">Reset scores</button><button class="danger" id="newGame">New game</button></div></section></section>
+<section class="panel hidden" id="winnerScreen"><div class="winner"><div class="cup">🏆</div><div class="tag">Sing It First champion</div><h2 id="winnerName">Winner!</h2><p id="winnerMessage"></p><div id="finalBoard" class="player-list"></div><div class="actions" style="margin-top:18px"><button class="primary" id="rematch">Rematch</button><button class="ghost" id="winnerSetup">New game setup</button></div></div></section>
+<div class="foot">Sing It First · Family-friendly prompts · Any song, any artist, any era or genre.</div></main>
 <script>
-const PROMPTS = [
-["Names","A first name", "Easy",1],["Names","A surname", "Medium",2],["Names","A name that is also a place", "Hard",3],
-["Places","A city anywhere in the world", "Easy",1],["Places","A country", "Medium",2],["Places","A place you might go on holiday", "Hard",3],
-["Words","A word beginning with the letter S", "Easy",1],["Words","A word with two syllables", "Medium",2],["Words","A word that means the opposite of happy", "Hard",3],
-["Animals","An animal that lives in water", "Easy",1],["Animals","A bird", "Medium",2],["Animals","An animal with stripes", "Hard",3],
-["Feelings","A feeling or emotion", "Easy",1],["Feelings","A song about heartbreak", "Medium",2],["Feelings","A song about feeling unstoppable", "Hard",3],
-["Nature & weather","Something you find in the sky", "Easy",1],["Nature & weather","A type of weather", "Medium",2],["Nature & weather","A natural feature such as a mountain or river", "Hard",3],
-["Food & drink","A fruit", "Easy",1],["Food & drink","A food you might eat for breakfast", "Medium",2],["Food & drink","A drink that is not water", "Hard",3],
-["Colours","A colour", "Easy",1],["Colours","Something that is usually green", "Medium",2],["Colours","A song with a colour in its title", "Hard",3],
-["Numbers","A number", "Easy",1],["Numbers","A song with a number in its title", "Medium",2],["Numbers","A song about a specific age", "Hard",3]
-];
-const $ = id => document.getElementById(id);
-let players=[], round=1, roundsLimit=0, current=null, buzzed=null, frozen=new Set(), roundClosed=false, mode="solo";
-const categories=[...new Set(PROMPTS.map(p=>p[0]))];
-categories.forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;$("category").appendChild(o)});
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderPlayers(target){$(target).innerHTML=players.map((p,i)=>`<div class="player ${p.frozen?'frozen':''}"><div><span class="name">${escapeHtml(p.name)}</span><small>${p.frozen?'Frozen for this round':'Ready to play'}</small></div><span class="score">${p.score} pts</span>${target==='setupPlayers'?`<button class="ghost fit" data-remove="${i}" aria-label="Remove ${escapeHtml(p.name)}">×</button>`:''}</div>`).join("");}
-function addPlayer(){let name=$("playerName").value.trim();if(!name)return;if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){alert("That name is already on the list.");return}players.push({name,score:0,frozen:false});$("playerName").value="";renderPlayers("setupPlayers")}
-$("addPlayer").onclick=addPlayer;$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});
-$("setupPlayers").onclick=e=>{let b=e.target.closest("[data-remove]");if(b){players.splice(+b.dataset.remove,1);renderPlayers("setupPlayers")}};
-$("clearPlayers").onclick=()=>{players=[];renderPlayers("setupPlayers")};
-function chooseChallenge(){let cat=$("category").value,diff=$("difficulty").value;let pool=PROMPTS.filter(p=>(cat==="Random"||p[0]===cat)&&(diff==="Any"||p[2]===diff));if(!pool.length)pool=PROMPTS;return pool[Math.floor(Math.random()*pool.length)]}
+const C=["Names","Places","Words","Animals","Feelings","Nature & weather","Food & drink","Colours","Numbers"];
+const seed={
+"Names":["A first name","A surname","A name that is also a place","A name you might give a pet","A famous fictional character's name","A name with three syllables","A name beginning with M","A name that rhymes with day","A nickname","A royal name","A name ending in an a sound","A name from a fairy tale","A family name","A name beginning with J","A name that is also a common word","A name with one syllable","A name that starts and ends with the same letter","A name shared by two famous people","A boy's name","A girl's name","A name from a book","A name from a film","A name beginning with S"],
+"Places":["A city anywhere in the world","A country","A place you might go on holiday","A town by the sea","A capital city","A place you might visit on a day out","A mountain or hill","A place in your home","A famous landmark","An island","A place where people go to have fun","A place with a bridge","A street or road","A place in a story","A place beginning with B","A place in space","A place to buy food","A forest or woodland","A place where sport is played","A place with snow","A place to swim","A place to see animals","A place to watch a show"],
+"Words":["A word beginning with S","A word with two syllables","A word meaning the opposite of happy","A word that rhymes with light","A word beginning with B","A word that describes something big","A word you might shout when excited","A word ending in ing","A word that means quick","A word with one syllable","A word that sounds funny","A word beginning with T","A word that describes a friend","A word with a silent letter","A word that rhymes with blue","A word for a celebration","A word meaning brave","A word starting with un","A word connected to dancing","A word that can be a verb and a noun","A word meaning tiny","A word for a happy occasion","A word beginning with P"],
+"Animals":["An animal that lives in water","A bird","An animal with stripes","A farm animal","An animal that hops","An animal with a long neck","A sea creature","An animal that hibernates","A pet","An animal that can fly","A jungle animal","An animal with a shell","An animal that lives in the desert","A black-and-white animal","An animal with big ears","An insect","An animal that roars","A mythical creature","An animal that lives underground","A baby animal","An animal with feathers","An animal that is active at night","An animal with a bushy tail"],
+"Feelings":["A feeling or emotion","A song about heartbreak","A song about feeling unstoppable","A song that makes you feel happy","A song about missing someone","A song that sounds exciting","A song about being nervous","A song about friendship","A song that feels calming","A song about being in love","A song about being proud","A song that makes you want to dance","A song about saying sorry","A song that feels mysterious","A song about having fun","A song about hope","A song about being lonely","A song that makes you laugh","A song about courage","A song that sounds dreamy","A song about excitement","A song that feels peaceful","A song about being surprised"],
+"Nature & weather":["Something you find in the sky","A type of weather","A natural feature such as a mountain or river","A season","A flower","A tree","Something you see at the beach","A type of cloud","A kind of storm","Something that grows in a garden","A planet","A natural light in the sky","A body of water","Something found in a forest","A type of rock","A sound heard in nature","Something that falls from the sky","A wild plant","A natural disaster","A constellation or star","A waterfall","A type of leaf","Something found on a farm"],
+"Food & drink":["A fruit","A food you might eat for breakfast","A drink that is not water","A vegetable","A type of cake","A food you eat with your hands","A flavour of ice cream","A food that is usually round","A dish from another country","Something you might put on toast","A hot drink","A type of pasta","A food served at a celebration","A snack for a movie night","A food that can be spicy","A herb or spice","A kind of sandwich","A sweet treat","A breakfast cereal","A food that starts with P","A type of soup","A picnic food","A food you might eat at a party"],
+"Colours":["A colour","Something that is usually green","A song with a colour in its title","Something red","A colour in a rainbow","Something that can be purple","A colour of a flower","Something silver","A colour associated with the sea","Something that is usually yellow","A colour you might paint a room","A colour in a flag","Something black and white","A shade of blue","A colour associated with autumn","Something gold","A colour you can make by mixing two colours","A colour of a fruit","A colour beginning with C","Something orange","A colour associated with spring","A colour you might see at sunset","A colour of a gemstone"],
+"Numbers":["A number","A song with a number in its title","A song about a specific age","A number between one and ten","A pair of something","A number bigger than one hundred","A number in a sports shirt","A number that is also a date","A number with two digits the same","A number you might roll on dice","A number in a famous title","A number that is a multiple of five","A number of minutes in an hour","A number associated with a birthday","A number between fifty and one hundred","A number that comes after twelve","A number of sides on a triangle","A number associated with a dozen","A number you can count on one hand","A square number","A number in a calendar","A number that comes before ten","A number of wheels on a bicycle"]
+};
+const prompts=[];C.forEach((c,ci)=>seed[c].forEach((t,i)=>prompts.push([c,t,["Easy","Medium","Hard"][(i+ci)%3],[1,2,3][(i+ci)%3]])));
+const $=id=>document.getElementById(id);let players=[],round=1,limit=10,target=20,mode="rounds",current,buzzed=null,closed=false;
+C.forEach(c=>{let o=document.createElement("option");o.textContent=c;$("category").append(o)});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderSetup(){$("setupPlayers").innerHTML=players.map((p,i)=>`<div class="player"><b>${esc(p.name)}</b><button class="ghost fit" data-del="${i}">×</button></div>`).join("")}
+$("setupPlayers").onclick=e=>{let b=e.target.closest("[data-del]");if(b){players.splice(+b.dataset.del,1);renderSetup()}};
+function add(){let n=$("playerName").value.trim();if(!n)return;if(players.some(p=>p.name.toLowerCase()===n.toLowerCase()))return alert("That name is already added.");players.push({name:n,score:0,frozen:false});$("playerName").value="";renderSetup()}
+$("add").onclick=add;$("playerName").onkeydown=e=>{if(e.key==="Enter")add()};$("clear").onclick=()=>{players=[];renderSetup()};
+$("winMode").onchange=()=>{let s=$("winMode").value==="score";$("targetWrap").classList.toggle("hidden",!s);$("roundWrap").classList.toggle("hidden",s)};
+$("target").onchange=()=>$("customTarget").classList.toggle("hidden",$("target").value!=="custom");
 function eligible(){return players.map((p,i)=>({...p,i})).filter(p=>!p.frozen)}
-function updateSelectors(){let opts=players.map((p,i)=>`<option value="${i}" ${p.frozen?'disabled':''}>${escapeHtml(p.name)}${p.frozen?' — frozen':''}</option>`).join("");$("winnerSelect").innerHTML=opts;$("buzzPlayer").innerHTML=opts;$("winnerSelect").disabled=!eligible().length;$("buzzPlayer").disabled=!eligible().length;$("buzzBtn").disabled=!!buzzed||roundClosed||!eligible().length}
-function renderLeaderboard(){let sorted=players.map((p,i)=>({...p,i})).sort((a,b)=>b.score-a.score);$("leaderboard").innerHTML=sorted.map((p,i)=>`<div class="player"><div><span class="name">${i+1}. ${escapeHtml(p.name)}</span><small>${p.frozen?'Frozen this round':'In the game'}</small></div><span class="score">${p.score} pts</span></div>`).join("")}
-function renderAll(){renderPlayers("setupPlayers");renderLeaderboard();updateSelectors()}
-function showChallenge(){current=chooseChallenge();$("challengeCategory").textContent=current[0];$("challengePrompt").textContent=current[1];$("challengeDifficulty").textContent=current[2].toUpperCase();$("challengeDifficulty").className="pill "+current[2].toLowerCase();$("challengePoints").textContent=current[3]+" "+(current[3]===1?"POINT":"POINTS");$("roundLabel").textContent="Round "+round+(roundsLimit?` of ${roundsLimit}`:"");buzzed=null;roundClosed=false;$("gameStatus").innerHTML="Waiting for the first buzz.";updateSelectors()}
-$("startGame").onclick=()=>{if(players.length<2){alert("Add at least two players or teams first.");return}mode=$("mode").value;roundsLimit=+$("rounds").value;players.forEach(p=>{p.score=0;p.frozen=false});$("setup").classList.add("hidden");$("game").classList.remove("hidden");showChallenge();renderAll()};
-$("newChallenge").onclick=()=>{if(!roundClosed&&buzzed!==null&&!confirm("Start a new challenge? The current round will be ended."))return;nextRound()};
-function nextRound(){if(roundsLimit&&round>=roundsLimit){$("gameStatus").textContent="Game complete! Check the final leaderboard.";roundClosed=true;updateSelectors();return}round++;players.forEach(p=>p.frozen=false);showChallenge();renderAll()}
-$("buzzBtn").onclick=()=>{if(buzzed!==null||roundClosed)return;let i=+$("buzzPlayer").value;if(players[i]?.frozen)return;buzzed=i;$("winnerSelect").value=String(i);$("gameStatus").innerHTML=`<strong>${escapeHtml(players[i].name)}</strong> buzzed first. Host, check the answer.`;updateSelectors()};
-function selectedWinner(){let i=+$("winnerSelect").value;if(!Number.isInteger(i)||!players[i]||players[i].frozen)return null;return i}
-$("correctBtn").onclick=()=>{let i=selectedWinner();if(i===null){alert("Choose an eligible player first.");return}players[i].score+=current[3];$("gameStatus").innerHTML=`<strong>${escapeHtml(players[i].name)}</strong> gets ${current[3]} point${current[3]===1?'':'s'}! Correct answer.`;buzzed=null;roundClosed=true;renderAll()};
-$("wrongBtn").onclick=()=>{let i=selectedWinner();if(i===null){alert("Choose an eligible player first.");return}players[i].frozen=true;$("gameStatus").innerHTML=`${escapeHtml(players[i].name)} is frozen out for this round. Remaining players can buzz.`;buzzed=null;renderAll();if(!eligible().length){roundClosed=true;$("gameStatus").textContent="Everyone is frozen out. Round over."}else{$("buzzBtn").disabled=false}};
-$("endRound").onclick=()=>{roundClosed=true;$("gameStatus").textContent="Round ended. Start a new challenge when ready.";updateSelectors()};
-$("resetRound").onclick=()=>{players.forEach(p=>p.frozen=false);buzzed=null;roundClosed=false;$("gameStatus").textContent="Round reset. Waiting for the first buzz.";updateSelectors()};
+function render(){let opts=players.map((p,i)=>`<option value="${i}" ${p.frozen?"disabled":""}>${esc(p.name)}${p.frozen?" — frozen":""}</option>`).join("");$("winner").innerHTML=opts;$("buzzPlayer").innerHTML=opts;$("buzz").disabled=buzzed!==null||closed||!eligible().length;$("board").innerHTML=players.slice().sort((a,b)=>b.score-a.score).map((p,i)=>`<div class="player"><b>${i+1}. ${esc(p.name)}</b><span class="score">${p.score} pts</span></div>`).join("")}
+function finish(p){closed=true;$("game").classList.add("hidden");$("winnerScreen").classList.remove("hidden");$("winnerName").textContent=p.name;$("winnerMessage").textContent=`Winner with ${p.score} points! What a performance!`;$("finalBoard").innerHTML=players.slice().sort((a,b)=>b.score-a.score).map((x,i)=>`<div class="player"><b>${i+1}. ${esc(x.name)}</b><span class="score">${x.score} pts</span></div>`).join("")}
+function challenge(){let cat=$("category").value,d=$("difficulty").value,pool=prompts.filter(x=>(cat==="Random"||x[0]===cat)&&(d==="Any"||x[2]===d));current=pool[Math.floor(Math.random()*pool.length)];$("cat").textContent=current[0];$("prompt").textContent=current[1];$("diff").textContent=current[2].toUpperCase();$("diff").className="pill "+current[2].toLowerCase();$("pts").textContent=current[3]+" POINT"+(current[3]>1?"S":"");$("roundLabel").textContent=mode==="rounds"?`Round ${round} of ${limit}`:`Round ${round} · First to ${target}`;buzzed=null;closed=false;$("status").textContent="Waiting for the first buzz.";render()}
+function next(){if(mode==="rounds"&&round>=limit){finish(players.slice().sort((a,b)=>b.score-a.score)[0]);return}round++;players.forEach(p=>p.frozen=false);challenge()}
+$("start").onclick=()=>{if(players.length<2)return alert("Add at least two players or teams.");mode=$("winMode").value;limit=+$("rounds").value;let v=$("target").value;target=v==="custom"?+$("customTarget").value:+v;if(mode==="score"&&(!Number.isInteger(target)||target<1||target>999))return alert("Choose a target from 1 to 999.");players.forEach(p=>{p.score=0;p.frozen=false});round=1;$("setup").classList.add("hidden");$("winnerScreen").classList.add("hidden");$("game").classList.remove("hidden");challenge()};
+$("next").onclick=()=>{if(!closed&&buzzed!==null&&!confirm("Move to the next round?"))return;next()};
+$("buzz").onclick=()=>{if(buzzed!==null||closed)return;let i=+$("buzzPlayer").value;if(players[i]?.frozen)return;buzzed=i;$("winner").value=String(i);$("status").innerHTML=`<strong>${esc(players[i].name)}</strong> buzzed first. Host, check the answer.`;render()};
+function chosen(){let i=+$("winner").value;return players[i]&&!players[i].frozen?i:null}
+$("correct").onclick=()=>{let i=chosen();if(i===null)return alert("Choose an eligible player.");players[i].score+=current[3];let p=players[i];$("status").textContent=`${p.name} gets ${current[3]} point(s)!`;buzzed=null;closed=true;render();if(mode==="score"&&p.score>=target)finish(p)};
+$("wrong").onclick=()=>{let i=chosen();if(i===null)return alert("Choose an eligible player.");players[i].frozen=true;buzzed=null;$("status").textContent=`${players[i].name} is frozen for this round. Remaining players can buzz.`;render();if(!eligible().length){closed=true;$("status").textContent="Everyone is frozen out. Round over."}};
+$("end").onclick=()=>{closed=true;$("status").textContent="Round ended. Start the next challenge when ready.";render()};
+$("reset").onclick=()=>{players.forEach(p=>p.frozen=false);buzzed=null;closed=false;$("status").textContent="Round reset. Waiting for the first buzz.";render()};
 $("hostTab").onclick=()=>{$("hostView").classList.remove("hidden");$("playerView").classList.add("hidden");$("hostTab").classList.add("active");$("playerTab").classList.remove("active")};
 $("playerTab").onclick=()=>{$("playerView").classList.remove("hidden");$("hostView").classList.add("hidden");$("playerTab").classList.add("active");$("hostTab").classList.remove("active")};
-$("resetScores").onclick=()=>{if(confirm("Reset all scores to zero?")){players.forEach(p=>p.score=0);renderAll()}};
-$("newGame").onclick=()=>{if(confirm("Start a new game? This resets scores and returns to setup.")){players.forEach(p=>{p.score=0;p.frozen=false});round=1;$("game").classList.add("hidden");$("setup").classList.remove("hidden");renderAll()}};
-$("backSetup").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden");renderAll()};
-renderAll();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script>
-</body></html>
+$("resetScores").onclick=()=>{if(confirm("Reset all scores?")){players.forEach(p=>p.score=0);render()}};
+function setupAgain(){ $("game").classList.add("hidden");$("winnerScreen").classList.add("hidden");$("setup").classList.remove("hidden");players.forEach(p=>{p.score=0;p.frozen=false});round=1;renderSetup()}
+$("newGame").onclick=$("back").onclick=$("winnerSetup").onclick=setupAgain;
+$("rematch").onclick=()=>{players.forEach(p=>{p.score=0;p.frozen=false});round=1;$("winnerScreen").classList.add("hidden");$("game").classList.remove("hidden");challenge()};
+renderSetup();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>

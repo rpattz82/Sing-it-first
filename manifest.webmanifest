@@ -5,7 +5,6 @@
   "display": "standalone",
   "background_color": "#090d18",
   "theme_color": "#090d18",
-  "description": "Beat the buzz. Own the song.",
   "icons": [
     {
       "src": "icon.svg",
