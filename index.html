@@ -1,22 +1,105 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>Sing It First</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090713">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<title>Sing It First — Beat the buzz. Own the song.</title>
 <style>
-:root{--bg:#090d18;--panel:#121a2b;--ink:#f5f7ff;--muted:#aab5cb;--pink:#ff4fa3;--cyan:#55e6ef;--lime:#b7f36b;--gold:#ffd166;--line:#2a3852}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#23345c,transparent 35%),var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}header{text-align:center;padding:22px 16px 12px}.tag{color:var(--cyan);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1;margin:8px 0}h1 span{color:var(--pink)}main{width:min(760px,100%);margin:auto;padding:10px 14px 40px}.panel{background:linear-gradient(145deg,var(--panel),#0f1727);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}h2{font-size:1.15rem;margin:0 0 12px}.hint,.muted{color:var(--muted);font-size:.85rem}label{display:block;font-weight:700;font-size:.88rem;margin:12px 0 6px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--line);background:#0b1220;color:var(--ink);border-radius:12px;padding:12px}button{border:0;border-radius:13px;padding:12px 15px;font-weight:800;cursor:pointer;color:#08101b;background:var(--cyan);min-height:44px}button:disabled{opacity:.4}.primary{background:linear-gradient(90deg,var(--cyan),#8af4d4)}.lime{background:var(--lime)}.ghost{background:#26334b;color:var(--ink);border:1px solid #3a4b68}.pink{background:var(--pink);color:white}.danger{background:#4a202c;color:#ffd7dc}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}.hidden{display:none!important}.pill{display:inline-block;border:1px solid var(--line);background:#202c43;border-radius:99px;padding:4px 9px;font-size:.75rem;font-weight:800}.easy{color:var(--lime)}.medium{color:var(--gold)}.hard{color:#ff8da8}.challenge{background:linear-gradient(135deg,#202b47,#172036);border:1px solid #435477;border-radius:18px;padding:20px;text-align:center;margin:12px 0}.category{color:var(--cyan);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:900}.prompt{font-size:clamp(1.5rem,6vw,2.35rem);font-weight:900;line-height:1.1;margin:12px 0}.points,.score{color:var(--lime);font-weight:900}.player-list{display:grid;gap:8px}.player{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#0d1525;border:1px solid var(--line);border-radius:12px}.status{padding:10px 12px;border-radius:12px;background:#0c1423;border:1px solid var(--line);margin:10px 0}.status strong{color:var(--cyan)}.tabs,.actions{display:flex;gap:8px}.tabs button,.actions button{flex:1}.tabs .active{outline:2px solid var(--pink);background:#34233c;color:white}.buzzbtn{width:100%;font-size:1.25rem;padding:18px;background:linear-gradient(90deg,var(--pink),#ff8b72);color:white}.winner{text-align:center;padding:24px 8px}.cup{font-size:4rem}.winner h2{font-size:2rem;color:var(--gold)}hr{border:0;border-top:1px solid var(--line);margin:16px 0}.foot{text-align:center;color:var(--muted);font-size:.78rem;padding:18px}@media(max-width:420px){.grid{grid-template-columns:1fr}}
-</style></head><body>
-<header><div class="tag">The family-friendly party singing game</div><h1>SING IT <span>FIRST</span></h1><div class="tag">Beat the buzz. Own the song.</div></header><main>
-<section class="panel" id="setup"><h2>Set up your game</h2><div class="grid">
+:root{--bg:#090713;--panel:#171326;--panel2:#211936;--ink:#fffaff;--muted:#b8adc9;--pink:#ff3fa4;--cyan:#4de8f4;--lime:#c4ff65;--gold:#ffd166;--line:#3c2d55;--glow:0 0 28px #ff3fa433}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 15% 0%,#39205c 0,transparent 38%),radial-gradient(ellipse at 100% 30%,#123c50 0,transparent 34%),var(--bg)}
+header{text-align:center;padding:30px 16px 18px;position:relative}
+.tag{color:var(--cyan);font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:.7rem}
+h1{font-size:clamp(2.6rem,10vw,4.7rem);line-height:.92;letter-spacing:-.07em;margin:13px 0 10px;font-weight:1000;text-shadow:0 5px 30px #ff3fa433}
+h1 span{color:var(--pink);text-shadow:0 0 25px #ff3fa477}
+header .tag:last-child{color:#e9d9ff;letter-spacing:.12em}
+main{width:min(760px,100%);margin:auto;padding:8px 14px 40px}
+.panel{background:linear-gradient(145deg,#211934ee,#121020f5);border:1px solid #57416e;border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 14px 45px #0005,inset 0 1px #ffffff0b}
+h2{font-size:1.12rem;margin:0 0 13px;letter-spacing:.01em}
+.hint,.muted{color:var(--muted);font-size:.84rem}
+label{display:block;font-weight:800;font-size:.84rem;margin:13px 0 6px;color:#e9dfff}
+input,select,button{font:inherit}
+input,select{width:100%;border:1px solid #55436c;background:#100d1c;color:var(--ink);border-radius:14px;padding:13px;min-height:48px;outline:none}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #4de8f422}
+button{border:0;border-radius:14px;padding:13px 16px;font-weight:900;cursor:pointer;color:#100b1b;background:linear-gradient(110deg,var(--cyan),#a5fff0);min-height:48px;transition:transform .12s,filter .12s,box-shadow .12s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.38;cursor:not-allowed}
+.primary{background:linear-gradient(110deg,var(--pink),#ff8cbd);color:white;box-shadow:0 7px 22px #ff3fa433}
+.lime{background:linear-gradient(110deg,var(--lime),#eaff9a)}
+.ghost{background:#302440;color:var(--ink);border:1px solid #59446f}
+.pink{background:var(--pink);color:white}
+.danger{background:#54243d;color:#ffd9e8;border:1px solid #a74470}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}.row .fit{flex:0 0 auto}
+.hidden{display:none!important}
+.pill{display:inline-block;border:1px solid #645078;background:#302440;border-radius:99px;padding:5px 11px;font-size:.72rem;font-weight:900;letter-spacing:.06em}
+.easy{color:var(--lime)}.medium{color:var(--gold)}.hard{color:#ff8dbd}
+.challenge{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0%,#4c2a70,#241b3e 62%,#17152a);border:1px solid #79579a;border-radius:22px;padding:28px 18px;text-align:center;margin:16px 0;box-shadow:var(--glow)}
+.challenge:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#ffffff08 50%,transparent 75%);pointer-events:none}
+.category{color:var(--cyan);font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;font-weight:1000}
+.prompt{font-size:clamp(1.7rem,7vw,2.7rem);font-weight:1000;line-height:1.08;margin:15px 0 19px;letter-spacing:-.035em}
+.points,.score{color:var(--lime);font-weight:1000}
+.player-list{display:grid;gap:9px}
+.player{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#100d1c;border:1px solid #443452;border-radius:14px}
+.status{padding:13px 14px;border-radius:14px;background:#100d1c;border:1px solid #514064;margin:12px 0;color:#eee5fa}
+.status strong{color:var(--cyan)}
+.tabs,.actions{display:flex;gap:9px}.tabs button,.actions button{flex:1}
+.tabs .active{outline:2px solid var(--pink);background:#502348;color:white}
+.buzzbtn{width:100%;font-size:1.45rem;letter-spacing:.04em;padding:22px;background:linear-gradient(100deg,#ff328e,#ff784f);color:white;box-shadow:0 8px 28px #ff3f8e55}
+.buzzbtn:not(:disabled){animation:buzzGlow 1.8s ease-in-out infinite}
+@keyframes buzzGlow{50%{box-shadow:0 8px 34px #ff3f8e99,0 0 0 5px #ff3f8e18}}
+.winner{text-align:center;padding:26px 8px;position:relative;overflow:hidden}
+.cup{font-size:4.5rem;filter:drop-shadow(0 0 18px #ffd16688);animation:pop .7s cubic-bezier(.2,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-18deg);opacity:0}to{transform:scale(1);opacity:1}}
+.winner h2{font-size:clamp(2rem,8vw,3rem);color:var(--gold);margin:12px 0}
+hr{border:0;border-top:1px solid #493858;margin:18px 0}
+.foot{text-align:center;color:var(--muted);font-size:.77rem;padding:22px 10px}
+.section-kicker{font-size:.7rem;color:var(--pink);font-weight:1000;text-transform:uppercase;letter-spacing:.15em;margin-bottom:5px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.panel{padding:17px;border-radius:20px}header{padding-top:24px}.actions{flex-direction:column}.actions button{width:100%}}
+@media(min-width:650px){main{padding-top:14px}.panel{padding:24px}}
+</style>
+</head>
+<body>
+<header><div class="tag">The family-friendly party singing game</div><h1>SING IT <span>FIRST</span></h1><div class="tag">Beat the buzz. Own the song.</div></header>
+<main>
+<section class="panel" id="setup">
+<div class="section-kicker">Let the party begin</div><h2>Set up your game</h2>
+<div class="grid">
 <div><label>Playing as</label><select id="mode"><option>Individual players</option><option>Teams</option></select></div>
 <div><label>Challenge category</label><select id="category"><option>Random</option></select></div>
 <div><label>Difficulty</label><select id="difficulty"><option>Any</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
 <div><label>How do you want to win?</label><select id="winMode"><option value="rounds">Set number of rounds</option><option value="score">First to target score</option></select></div>
 <div id="roundWrap"><label>Number of rounds</label><select id="rounds"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
-<div id="targetWrap" class="hidden"><label>Target score</label><select id="target"><option>10</option><option selected>20</option><option>30</option><option>50</option><option value="custom">Custom</option></select><input id="customTarget" class="hidden" type="number" min="1" max="999" placeholder="Enter target score" style="margin-top:8px"></div></div>
-<label>Add a player or team</label><div class="row"><input id="playerName" maxlength="24" placeholder="e.g. Alex or Team Rocket"><button class="fit" id="add">Add</button></div><p class="hint">Add at least two players or teams.</p><div id="setupPlayers" class="player-list"></div><div class="row" style="margin-top:14px"><button class="primary" id="start">Start game</button><button class="ghost" id="clear">Clear players</button></div></section>
-<section id="game" class="hidden"><div class="tabs"><button id="hostTab" class="active">Host</button><button id="playerTab">Player buzzer</button></div><section class="panel"><div class="row"><div><h2>Current challenge</h2><div class="hint" id="roundLabel"></div></div><button class="ghost fit" id="next">Next challenge</button></div><div class="challenge"><div class="category" id="cat"></div><div class="prompt" id="prompt"></div><span class="pill" id="diff"></span> <span class="points" id="pts"></span></div><div class="status" id="status">Waiting for the first buzz.</div>
-<div id="hostView"><label>Player who buzzed first</label><select id="winner"></select><div class="actions"><button class="lime" id="correct">Correct — award points</button><button class="danger" id="wrong">Incorrect — freeze player</button></div><p class="hint">Host decides whether the song matches. Points are only awarded after approval.</p><div class="actions"><button class="ghost" id="end">End round</button><button class="ghost" id="reset">Reset round</button></div></div>
-<div id="playerView" class="hidden"><label>Choose your name</label><select id="buzzPlayer"></select><button class="buzzbtn" id="buzz">BUZZ IN! 🎤</button><p class="hint">Single-device prototype. Real multi-phone buzzer sync comes later.</p></div></section>
-<section class="panel"><div class="row"><h2>Leaderboard</h2><button class="ghost fit" id="back">Game setup</button></div><div id="board" class="player-list"></div><hr><div class="actions"><button class="ghost" id="resetScores">Reset scores</button><button class="danger" id="newGame">New game</button></div></section></section>
-<section class="panel hidden" id="winnerScreen"><div class="winner"><div class="cup">🏆</div><div class="tag">Sing It First champion</div><h2 id="winnerName">Winner!</h2><p id="winnerMessage"></p><div id="finalBoard" class="player-list"></div><div class="actions" style="margin-top:18px"><button class="primary" id="rematch">Rematch</button><button class="ghost" id="winnerSetup">New game setup</button></div></div></section>
-<div class="foot">Sing It First · Family-friendly prompts · Any song, any artist, any era or genre.</div></main>
+<div id="targetWrap" class="hidden"><label>Target score</label><select id="target"><option>10</option><option selected>20</option><option>30</option><option>50</option><option value="custom">Custom</option></select><input id="customTarget" class="hidden" type="number" min="1" max="999" placeholder="Enter target score" style="margin-top:8px"></div>
+</div>
+<label>Add a player or team</label><div class="row"><input id="playerName" maxlength="24" placeholder="e.g. Alex or Team Rocket"><button class="fit" id="add">Add +</button></div>
+<p class="hint">Add at least two players or teams. Pass the phone around to take turns.</p>
+<div id="setupPlayers" class="player-list"></div>
+<div class="row" style="margin-top:16px"><button class="primary" id="start">Start game 🎤</button><button class="ghost" id="clear">Clear players</button></div>
+</section>
+<section id="game" class="hidden">
+<div class="tabs"><button id="hostTab" class="active">Host controls</button><button id="playerTab">Player buzzer</button></div>
+<section class="panel">
+<div class="row"><div><div class="section-kicker">On the mic</div><h2>Current challenge</h2><div class="hint" id="roundLabel"></div></div><button class="ghost fit" id="next">Next challenge →</button></div>
+<div class="challenge"><div class="category" id="cat"></div><div class="prompt" id="prompt"></div><span class="pill" id="diff"></span> <span class="points" id="pts"></span></div>
+<div class="status" id="status">Waiting for the first buzz.</div>
+<div id="hostView">
+<label>Player who buzzed first</label><select id="winner"></select>
+<div class="actions"><button class="lime" id="correct">Correct — award points</button><button class="danger" id="wrong">Incorrect — freeze player</button></div>
+<p class="hint">Host decides whether the song matches. Points are only awarded after approval.</p>
+<div class="actions"><button class="ghost" id="end">End round</button><button class="ghost" id="reset">Reset round</button></div>
+</div>
+<div id="playerView" class="hidden"><label>Choose your name</label><select id="buzzPlayer"></select><button class="buzzbtn" id="buzz">BUZZ IN! 🎤</button><p class="hint">Single-device game. Real multi-phone buzzer sync can come later.</p></div>
+</section>
+<section class="panel"><div class="row"><div><div class="section-kicker">Who's in front?</div><h2>Leaderboard</h2></div><button class="ghost fit" id="back">Game setup</button></div><div id="board" class="player-list"></div><hr><div class="actions"><button class="ghost" id="resetScores">Reset scores</button><button class="danger" id="newGame">New game</button></div></section>
+</section>
+<section class="panel hidden" id="winnerScreen"><div class="winner"><div class="cup">🏆</div><div class="tag">Sing It First champion</div><h2 id="winnerName">Winner!</h2><p id="winnerMessage"></p><div id="finalBoard" class="player-list"></div><div class="actions" style="margin-top:20px"><button class="primary" id="rematch">Rematch 🎉</button><button class="ghost" id="winnerSetup">New game setup</button></div></div></section>
+<div class="foot">Sing It First · Family-friendly prompts · Any song, any artist, any era or genre.</div>
+</main>
 <script>
 const C=["Names","Places","Words","Animals","Feelings","Nature & weather","Food & drink","Colours","Numbers"];
 const seed={
@@ -56,8 +139,9 @@ $("reset").onclick=()=>{players.forEach(p=>p.frozen=false);buzzed=null;closed=fa
 $("hostTab").onclick=()=>{$("hostView").classList.remove("hidden");$("playerView").classList.add("hidden");$("hostTab").classList.add("active");$("playerTab").classList.remove("active")};
 $("playerTab").onclick=()=>{$("playerView").classList.remove("hidden");$("hostView").classList.add("hidden");$("playerTab").classList.add("active");$("hostTab").classList.remove("active")};
 $("resetScores").onclick=()=>{if(confirm("Reset all scores?")){players.forEach(p=>p.score=0);render()}};
-function setupAgain(){ $("game").classList.add("hidden");$("winnerScreen").classList.add("hidden");$("setup").classList.remove("hidden");players.forEach(p=>{p.score=0;p.frozen=false});round=1;renderSetup()}
+function setupAgain(){$("game").classList.add("hidden");$("winnerScreen").classList.add("hidden");$("setup").classList.remove("hidden");players.forEach(p=>{p.score=0;p.frozen=false});round=1;renderSetup()}
 $("newGame").onclick=$("back").onclick=$("winnerSetup").onclick=setupAgain;
 $("rematch").onclick=()=>{players.forEach(p=>{p.score=0;p.frozen=false});round=1;$("winnerScreen").classList.add("hidden");$("game").classList.remove("hidden");challenge()};
 renderSetup();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script></body></html>
+</script>
+</body></html>
