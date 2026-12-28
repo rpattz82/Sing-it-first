@@ -3,101 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10101b">
+<meta name="theme-color" content="#090d18">
 <meta name="description" content="Sing It First — Beat the buzz. Own the song.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Sing It First</title>
 <style>
-:root{color-scheme:dark;--bg:#10101b;--panel:#1b1b2b;--muted:#aaaac0;--pink:#ff3f9b;--cyan:#36e4e6;--yellow:#ffe16b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#242044,var(--bg) 55%);color:#fff;font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{width:min(760px,100%);margin:auto;padding:22px 16px 50px}
-header{text-align:center;padding:18px 0 22px}h1{font-size:clamp(2.1rem,9vw,4rem);line-height:.95;margin:0;letter-spacing:-2px;font-weight:950}h1 span{color:var(--pink)}.tag{color:var(--cyan);font-weight:700;letter-spacing:1px;margin:12px 0 0}
-.panel{background:rgba(27,27,43,.94);border:1px solid #393650;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0004}
-h2{font-size:1.15rem;margin:0 0 14px}h3{margin:0 0 8px}.muted{color:var(--muted);font-size:.92rem}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-button,select,input{font:inherit}button{border:0;border-radius:14px;padding:13px 15px;background:#34324c;color:#fff;font-weight:800;cursor:pointer}
-button.primary{background:linear-gradient(100deg,var(--pink),#9b55ff);width:100%;font-size:1.05rem}
-button.active{outline:2px solid var(--cyan);background:#25434b}
-button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.tabs{display:flex;gap:8px}.tabs button{flex:1}
-input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #4a4763;background:#11111d;color:white;margin:6px 0 12px}
-.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
-.pill{display:inline-block;border-radius:30px;padding:5px 10px;background:#302d48;color:var(--cyan);font-size:.8rem;font-weight:800}
-.bigword{font-size:clamp(1.8rem,8vw,3.1rem);font-weight:950;text-align:center;color:var(--yellow);padding:24px 5px}
-.score{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #393650}
-.hidden{display:none!important}.notice{background:#29253d;border-left:3px solid var(--cyan);padding:10px 12px;border-radius:8px;font-size:.9rem}
-footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
-@media(max-width:420px){main{padding:15px 12px}.panel{padding:15px}.grid{gap:8px}button{padding:12px 9px}}
+:root{--bg:#090d18;--panel:#121a2b;--panel2:#18243a;--ink:#f5f7ff;--muted:#aab5cb;--pink:#ff4fa3;--cyan:#55e6ef;--lime:#b7f36b;--gold:#ffd166;--line:#2a3852;--danger:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#23345c 0,transparent 35%),var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{padding:22px 16px 12px;text-align:center}h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1;margin:8px 0;color:var(--ink);letter-spacing:-.05em}h1 span{color:var(--pink)}.tag{color:var(--cyan);font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
+main{width:min(760px,100%);margin:auto;padding:10px 14px 40px}.panel{background:linear-gradient(145deg,var(--panel),#0f1727);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 14px 40px #0003}
+h2{font-size:1.15rem;margin:0 0 12px}h3{margin:0 0 8px;font-size:1rem}.muted,.hint{color:var(--muted)}.hint{font-size:.85rem}
+label{display:block;font-weight:700;font-size:.88rem;margin:12px 0 6px}input,select,button{font:inherit}input,select{width:100%;border:1px solid var(--line);background:#0b1220;color:var(--ink);border-radius:12px;padding:12px}
+button{border:0;border-radius:13px;padding:12px 15px;font-weight:800;cursor:pointer;color:#08101b;background:var(--cyan);min-height:44px}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:linear-gradient(90deg,var(--cyan),#8af4d4)}.pink{background:var(--pink);color:white}.lime{background:var(--lime)}.gold{background:var(--gold)}.ghost{background:#26334b;color:var(--ink);border:1px solid #3a4b68}.danger{background:#4a202c;color:#ffd7dc;border:1px solid #87384a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid.three{grid-template-columns:repeat(3,1fr)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1}.tabs button.active{outline:2px solid var(--pink);background:#34233c;color:white}
+.hidden{display:none!important}.pill{display:inline-block;border:1px solid var(--line);background:#202c43;color:var(--muted);border-radius:99px;padding:4px 9px;font-size:.75rem;font-weight:800}.easy{color:var(--lime)}.medium{color:var(--gold)}.hard{color:#ff8da8}
+.challenge{background:linear-gradient(135deg,#202b47,#172036);border:1px solid #435477;border-radius:18px;padding:20px;text-align:center;margin:12px 0}.challenge .category{color:var(--cyan);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:900}.challenge .prompt{font-size:clamp(1.5rem,6vw,2.35rem);font-weight:900;line-height:1.1;margin:12px 0}.points{color:var(--gold);font-weight:900}
+.player-list{display:grid;gap:8px}.player{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#0d1525;border:1px solid var(--line);border-radius:12px}.player.frozen{opacity:.48}.player .name{font-weight:800}.player small{display:block;color:var(--muted)}.score{font-size:1.15rem;font-weight:900;color:var(--lime)}
+.buzzbtn{width:100%;font-size:1.25rem;padding:18px;background:linear-gradient(90deg,var(--pink),#ff8b72);color:white}.status{padding:10px 12px;border-radius:12px;background:#0c1423;border:1px solid var(--line);margin:10px 0}.status strong{color:var(--cyan)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{width:100%}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}.foot{text-align:center;color:var(--muted);font-size:.78rem;padding:18px}
+@media(min-width:600px){main{padding-top:18px}.panel{padding:22px}.grid.players{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
+<header><div class="tag">The party game where the quickest voice wins</div><h1>SING IT <span>FIRST</span></h1><div class="tag">Beat the buzz. Own the song.</div></header>
 <main>
-<header><h1>SING IT <span>FIRST</span></h1><p class="tag">BEAT THE BUZZ. OWN THE SONG.</p></header>
-
-<section class="panel">
+<section class="panel" id="setup">
 <h2>Set up your game</h2>
-<div class="row"><div><label for="gameMode" class="muted">Game style</label><select id="gameMode"><option>Solo players</option><option>Teams</option></select></div><div><label for="category" class="muted">Song category</label><select id="category"><option value="mixed">Mixed bag</option><option value="family">Family friendly</option><option value="8090">80s &amp; 90s</option><option value="party">Party anthems</option></select></div></div>
-<label for="playerName" class="muted">Add a player or team</label>
-<div class="row"><input id="playerName" placeholder="Enter a name" maxlength="24"><button id="addPlayer">Add</button></div>
-<div id="players" class="muted">No players added yet.</div>
+<div class="grid">
+<div><label for="mode">Playing as</label><select id="mode"><option value="solo">Individual players</option><option value="teams">Teams</option></select></div>
+<div><label for="category">Challenge category</label><select id="category"><option value="Random">🎲 Random category</option></select></div>
+<div><label for="difficulty">Difficulty</label><select id="difficulty"><option value="Any">Any difficulty</option><option value="Easy">Easy · 1 point</option><option value="Medium">Medium · 2 points</option><option value="Hard">Hard · 3 points</option></select></div>
+<div><label for="rounds">Rounds (optional)</label><select id="rounds"><option value="0">Play until you stop</option><option value="5">5 rounds</option><option value="10">10 rounds</option><option value="15">15 rounds</option></select></div>
+</div>
+<label for="playerName">Add a player or team</label>
+<div class="row"><input id="playerName" maxlength="24" placeholder="e.g. Ryan or Team Rocket"><button class="fit" id="addPlayer">Add</button></div>
+<p class="hint">Add at least two players or teams. In team mode, enter each team name.</p>
+<div id="setupPlayers" class="player-list"></div>
+<div class="row" style="margin-top:14px"><button class="primary" id="startGame">Start game</button><button class="ghost" id="clearPlayers">Clear players</button></div>
 </section>
 
+<section id="game" class="hidden">
+<div class="tabs"><button id="hostTab" class="active">Host</button><button id="playerTab">Player buzzer</button></div>
 <section class="panel">
-<div class="tabs"><button id="hostTab" class="active">Host view</button><button id="playerTab">Player view</button></div>
+<div class="row"><div><h2 style="margin:0">Current challenge</h2><div class="hint" id="roundLabel">Round 1</div></div><button class="ghost fit" id="newChallenge">New challenge</button></div>
+<div class="challenge"><div class="category" id="challengeCategory">Category</div><div class="prompt" id="challengePrompt">Your prompt</div><div><span class="pill" id="challengeDifficulty">EASY</span> <span class="points" id="challengePoints">1 POINT</span></div></div>
+<div class="status" id="gameStatus">Waiting for the first buzz.</div>
 <div id="hostView">
-<h2 style="margin-top:16px">Host controls</h2>
-<p class="muted">Reveal a prompt, then let everyone race to buzz in and sing a song that fits.</p>
-<div id="prompt" class="bigword">Ready?</div>
-<button class="primary" id="newPrompt">GET A PROMPT</button>
-<div class="grid" style="margin-top:10px"><button id="resetBuzz">Reset buzzer</button><button id="clearScores">Clear scores</button></div>
+<h3>Host controls</h3>
+<label for="winnerSelect">Player who buzzed first</label><select id="winnerSelect"></select>
+<div class="actions"><button class="lime" id="correctBtn">Correct — award points</button><button class="danger" id="wrongBtn">Incorrect — freeze player</button></div>
+<p class="hint">The host decides whether the song matches. Points are only awarded after the host approves it.</p>
+<div class="row"><button class="ghost" id="endRound">End round</button><button class="ghost" id="resetRound">Reset round</button></div>
 </div>
 <div id="playerView" class="hidden">
-<h2 style="margin-top:16px">Player buzzer</h2>
-<p class="muted">In this prototype, everyone shares this screen. Real phone-to-phone play comes later.</p>
-<button class="primary" id="buzz">BUZZ IN!</button>
-<p id="buzzStatus" class="notice">Waiting for the first buzz…</p>
+<h3>Player buzzer</h3>
+<label for="buzzPlayer">Choose your name</label><select id="buzzPlayer"></select>
+<button class="buzzbtn" id="buzzBtn">BUZZ IN! 🎤</button>
+<p class="hint">This prototype runs on one device. Pass the phone around or let the host select the first player who buzzes. Real multi-phone buzzer sync comes later.</p>
 </div>
 </section>
-
-<section class="panel">
-<h2>Who's winning?</h2>
-<div id="leaderboard" class="muted">Add players to start the leaderboard.</div>
-<p class="muted">The party decides whether the answer counts. The host can award a point.</p>
-<div class="row"><select id="scorePlayer"><option value="">Choose player</option></select><button id="award">Award 1 point</button></div>
+<section class="panel"><div class="row"><h2 style="margin:0">Leaderboard</h2><button class="ghost fit" id="backSetup">Game setup</button></div><div id="leaderboard" class="player-list"></div><hr><div class="row"><button class="ghost" id="resetScores">Reset scores</button><button class="danger" id="newGame">New game</button></div></section>
 </section>
-
-<section class="panel">
-<h2>Coming in future builds</h2>
-<div class="grid"><span class="pill">QR join codes</span><span class="pill">Live multiplayer</span><span class="pill">Team battles</span><span class="pill">Bonus rounds</span></div>
-<p class="muted">This is an early preview, not a live multiplayer game. Scores and players stay on this device and reset when the page is refreshed.</p>
-</section>
-<footer>Sing It First · Early prototype</footer>
+<div class="foot">Sing It First · Original challenge prompts · Play fair, sing loud.</div>
 </main>
 <script>
-const prompts={
-mixed:["A song with a colour in the title","A song that makes people dance","A song with a girl's name in it","A song from a film","A song everyone knows the chorus to","A song with an animal in the title"],
-family:["A song from a Disney film","A song about friendship","A song with a happy feel","A song from a children's film","A song with an animal in the title"],
-"8090":["A one-hit wonder from the 90s","A classic 80s power ballad","A song with a dance routine","A boyband or girlband hit","A song from the 90s"],
-party:["A song that fills the dance floor","A classic party singalong","A song with a big chorus","A guilty pleasure anthem","A song people shout along to"]
-};
-let people=[],scores={},buzzed=false;
-const $=id=>document.getElementById(id);
-function render(){
-$("players").textContent=people.length?people.join(" · "):"No players added yet.";
-$("leaderboard").innerHTML=people.length?people.slice().sort((a,b)=>(scores[b]||0)-(scores[a]||0)).map((p,i)=>`<div class="score"><span>${i+1}. ${escapeHtml(p)}</span><strong>${scores[p]||0}</strong></div>`).join(""):"Add players to start the leaderboard.";
-$("scorePlayer").innerHTML='<option value="">Choose player</option>'+people.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
-}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-$("addPlayer").onclick=()=>{let n=$("playerName").value.trim();if(n&&!people.includes(n)){people.push(n);scores[n]=0;$("playerName").value="";render();}};
-$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")$("addPlayer").click();});
-$("newPrompt").onclick=()=>{let a=prompts[$("category").value],p=a[Math.floor(Math.random()*a.length)];$("prompt").textContent=p;buzzed=false;$("buzzStatus").textContent="Waiting for the first buzz…";};
-$("buzz").onclick=()=>{if(!buzzed){buzzed=true;$("buzzStatus").textContent="First buzz! Decide who got in first."; }else $("buzzStatus").textContent="Someone has already buzzed in!";};
-$("resetBuzz").onclick=()=>{buzzed=false;$("buzzStatus").textContent="Buzzer reset. Ready!";};
-$("award").onclick=()=>{let p=$("scorePlayer").value;if(p){scores[p]=(scores[p]||0)+1;render();}};
-$("clearScores").onclick=()=>{people.forEach(p=>scores[p]=0);render();};
-$("hostTab").onclick=()=>{ $("hostView").classList.remove("hidden");$("playerView").classList.add("hidden");$("hostTab").classList.add("active");$("playerTab").classList.remove("active");};
-$("playerTab").onclick=()=>{ $("playerView").classList.remove("hidden");$("hostView").classList.add("hidden");$("playerTab").classList.add("active");$("hostTab").classList.remove("active");};
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+const PROMPTS = [
+["Names","A first name", "Easy",1],["Names","A surname", "Medium",2],["Names","A name that is also a place", "Hard",3],
+["Places","A city anywhere in the world", "Easy",1],["Places","A country", "Medium",2],["Places","A place you might go on holiday", "Hard",3],
+["Words","A word beginning with the letter S", "Easy",1],["Words","A word with two syllables", "Medium",2],["Words","A word that means the opposite of happy", "Hard",3],
+["Animals","An animal that lives in water", "Easy",1],["Animals","A bird", "Medium",2],["Animals","An animal with stripes", "Hard",3],
+["Feelings","A feeling or emotion", "Easy",1],["Feelings","A song about heartbreak", "Medium",2],["Feelings","A song about feeling unstoppable", "Hard",3],
+["Nature & weather","Something you find in the sky", "Easy",1],["Nature & weather","A type of weather", "Medium",2],["Nature & weather","A natural feature such as a mountain or river", "Hard",3],
+["Food & drink","A fruit", "Easy",1],["Food & drink","A food you might eat for breakfast", "Medium",2],["Food & drink","A drink that is not water", "Hard",3],
+["Colours","A colour", "Easy",1],["Colours","Something that is usually green", "Medium",2],["Colours","A song with a colour in its title", "Hard",3],
+["Numbers","A number", "Easy",1],["Numbers","A song with a number in its title", "Medium",2],["Numbers","A song about a specific age", "Hard",3]
+];
+const $ = id => document.getElementById(id);
+let players=[], round=1, roundsLimit=0, current=null, buzzed=null, frozen=new Set(), roundClosed=false, mode="solo";
+const categories=[...new Set(PROMPTS.map(p=>p[0]))];
+categories.forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;$("category").appendChild(o)});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderPlayers(target){$(target).innerHTML=players.map((p,i)=>`<div class="player ${p.frozen?'frozen':''}"><div><span class="name">${escapeHtml(p.name)}</span><small>${p.frozen?'Frozen for this round':'Ready to play'}</small></div><span class="score">${p.score} pts</span>${target==='setupPlayers'?`<button class="ghost fit" data-remove="${i}" aria-label="Remove ${escapeHtml(p.name)}">×</button>`:''}</div>`).join("");}
+function addPlayer(){let name=$("playerName").value.trim();if(!name)return;if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){alert("That name is already on the list.");return}players.push({name,score:0,frozen:false});$("playerName").value="";renderPlayers("setupPlayers")}
+$("addPlayer").onclick=addPlayer;$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});
+$("setupPlayers").onclick=e=>{let b=e.target.closest("[data-remove]");if(b){players.splice(+b.dataset.remove,1);renderPlayers("setupPlayers")}};
+$("clearPlayers").onclick=()=>{players=[];renderPlayers("setupPlayers")};
+function chooseChallenge(){let cat=$("category").value,diff=$("difficulty").value;let pool=PROMPTS.filter(p=>(cat==="Random"||p[0]===cat)&&(diff==="Any"||p[2]===diff));if(!pool.length)pool=PROMPTS;return pool[Math.floor(Math.random()*pool.length)]}
+function eligible(){return players.map((p,i)=>({...p,i})).filter(p=>!p.frozen)}
+function updateSelectors(){let opts=players.map((p,i)=>`<option value="${i}" ${p.frozen?'disabled':''}>${escapeHtml(p.name)}${p.frozen?' — frozen':''}</option>`).join("");$("winnerSelect").innerHTML=opts;$("buzzPlayer").innerHTML=opts;$("winnerSelect").disabled=!eligible().length;$("buzzPlayer").disabled=!eligible().length;$("buzzBtn").disabled=!!buzzed||roundClosed||!eligible().length}
+function renderLeaderboard(){let sorted=players.map((p,i)=>({...p,i})).sort((a,b)=>b.score-a.score);$("leaderboard").innerHTML=sorted.map((p,i)=>`<div class="player"><div><span class="name">${i+1}. ${escapeHtml(p.name)}</span><small>${p.frozen?'Frozen this round':'In the game'}</small></div><span class="score">${p.score} pts</span></div>`).join("")}
+function renderAll(){renderPlayers("setupPlayers");renderLeaderboard();updateSelectors()}
+function showChallenge(){current=chooseChallenge();$("challengeCategory").textContent=current[0];$("challengePrompt").textContent=current[1];$("challengeDifficulty").textContent=current[2].toUpperCase();$("challengeDifficulty").className="pill "+current[2].toLowerCase();$("challengePoints").textContent=current[3]+" "+(current[3]===1?"POINT":"POINTS");$("roundLabel").textContent="Round "+round+(roundsLimit?` of ${roundsLimit}`:"");buzzed=null;roundClosed=false;$("gameStatus").innerHTML="Waiting for the first buzz.";updateSelectors()}
+$("startGame").onclick=()=>{if(players.length<2){alert("Add at least two players or teams first.");return}mode=$("mode").value;roundsLimit=+$("rounds").value;players.forEach(p=>{p.score=0;p.frozen=false});$("setup").classList.add("hidden");$("game").classList.remove("hidden");showChallenge();renderAll()};
+$("newChallenge").onclick=()=>{if(!roundClosed&&buzzed!==null&&!confirm("Start a new challenge? The current round will be ended."))return;nextRound()};
+function nextRound(){if(roundsLimit&&round>=roundsLimit){$("gameStatus").textContent="Game complete! Check the final leaderboard.";roundClosed=true;updateSelectors();return}round++;players.forEach(p=>p.frozen=false);showChallenge();renderAll()}
+$("buzzBtn").onclick=()=>{if(buzzed!==null||roundClosed)return;let i=+$("buzzPlayer").value;if(players[i]?.frozen)return;buzzed=i;$("winnerSelect").value=String(i);$("gameStatus").innerHTML=`<strong>${escapeHtml(players[i].name)}</strong> buzzed first. Host, check the answer.`;updateSelectors()};
+function selectedWinner(){let i=+$("winnerSelect").value;if(!Number.isInteger(i)||!players[i]||players[i].frozen)return null;return i}
+$("correctBtn").onclick=()=>{let i=selectedWinner();if(i===null){alert("Choose an eligible player first.");return}players[i].score+=current[3];$("gameStatus").innerHTML=`<strong>${escapeHtml(players[i].name)}</strong> gets ${current[3]} point${current[3]===1?'':'s'}! Correct answer.`;buzzed=null;roundClosed=true;renderAll()};
+$("wrongBtn").onclick=()=>{let i=selectedWinner();if(i===null){alert("Choose an eligible player first.");return}players[i].frozen=true;$("gameStatus").innerHTML=`${escapeHtml(players[i].name)} is frozen out for this round. Remaining players can buzz.`;buzzed=null;renderAll();if(!eligible().length){roundClosed=true;$("gameStatus").textContent="Everyone is frozen out. Round over."}else{$("buzzBtn").disabled=false}};
+$("endRound").onclick=()=>{roundClosed=true;$("gameStatus").textContent="Round ended. Start a new challenge when ready.";updateSelectors()};
+$("resetRound").onclick=()=>{players.forEach(p=>p.frozen=false);buzzed=null;roundClosed=false;$("gameStatus").textContent="Round reset. Waiting for the first buzz.";updateSelectors()};
+$("hostTab").onclick=()=>{$("hostView").classList.remove("hidden");$("playerView").classList.add("hidden");$("hostTab").classList.add("active");$("playerTab").classList.remove("active")};
+$("playerTab").onclick=()=>{$("playerView").classList.remove("hidden");$("hostView").classList.add("hidden");$("playerTab").classList.add("active");$("hostTab").classList.remove("active")};
+$("resetScores").onclick=()=>{if(confirm("Reset all scores to zero?")){players.forEach(p=>p.score=0);renderAll()}};
+$("newGame").onclick=()=>{if(confirm("Start a new game? This resets scores and returns to setup.")){players.forEach(p=>{p.score=0;p.frozen=false});round=1;$("game").classList.add("hidden");$("setup").classList.remove("hidden");renderAll()}};
+$("backSetup").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden");renderAll()};
+renderAll();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body></html>

@@ -1,23 +1,37 @@
-SING IT FIRST — BUILD 02
+SING IT FIRST — BUILD 03
+========================
 
-This is an early, phone-friendly prototype.
+What's included
+- Nine challenge categories: Names, Places, Words, Animals, Feelings,
+  Nature & weather, Food & drink, Colours, Numbers.
+- Random category or choose a category.
+- Easy / Medium / Hard with fixed 1 / 2 / 3 points.
+- Host decides whether the answer is correct before points are awarded.
+- Incorrect players are frozen for the remainder of that round only.
+- Leaderboard, score reset, round reset and optional round limit.
+- Phone-friendly layout and basic installable PWA groundwork.
 
-PREVIEW
-1. Extract this ZIP file.
-2. Open index.html in a browser.
+IMPORTANT LIMITATION
+This is still a single-device prototype. It does NOT provide real multiplayer,
+QR-code joining, live synchronisation between phones, server-side buzzer
+arbitration, payments, or online accounts. Those are later development steps.
+The host can use the player buzzer tab on the same phone, or select the first
+player to buzz in the host tab.
 
-PUBLISH AS A PHONE WEBSITE
-1. Upload the five files in this folder to the root of your GitHub repository.
-2. In GitHub, open Settings > Pages.
-3. Under Build and deployment, choose Deploy from a branch.
-4. Choose the main branch and / (root), then Save.
-5. Wait for GitHub Pages to publish the site. Open the supplied HTTPS address on your phone.
-6. In Chrome, use the menu and choose Install app or Add to Home screen if offered.
+DEPLOYING TO YOUR EXISTING GITHUB PAGES SITE
+1. Keep a copy of your current live version first.
+2. Open your GitHub repository on your phone.
+3. Upload the files from this ZIP to the repository root, replacing the old
+   files with the same names.
+4. Commit the changes to the main branch.
+5. Wait a minute or two, then refresh your GitHub Pages website.
+Do not upload this ZIP file itself as the website; upload the files inside it.
 
-IMPORTANT LIMITATIONS
-- This prototype does not provide real multiplayer or phone-to-phone connections.
-- It has no QR joining, cloud database, secure server-side buzzer, or payments.
-- Player names and scores are held only in the current browser session.
-- GitHub Pages repository content is public when using a public repository. Never upload passwords, private data, or secret API keys.
+PROMPTS
+The prototype contains 27 starter prompts (3 per category). The prompt set
+can be expanded in later builds. Players may sing any song, artist, era or
+genre that matches the prompt; categories do not restrict music choice.
 
-The game prompts are original prompt ideas. Do not add copyrighted song lyrics or recordings unless you have permission.
+COPYRIGHT
+Prompts are original challenge wording. Do not add or distribute copyrighted
+lyrics or recordings unless you have permission.

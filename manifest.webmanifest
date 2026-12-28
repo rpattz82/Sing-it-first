@@ -3,8 +3,15 @@
   "short_name": "Sing It First",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#10101b",
-  "theme_color": "#10101b",
+  "background_color": "#090d18",
+  "theme_color": "#090d18",
   "description": "Beat the buzz. Own the song.",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
