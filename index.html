@@ -171,6 +171,55 @@ hr{border:0;border-top:1px solid #922dff;margin:18px 0}
 }
 @media(min-width:650px){main{padding-top:14px}.panel{padding:24px}}
 
+/* NEON SCOREBOARD UPGRADE */
+#board .player,
+#finalBoard .player,
+#setupPlayers .player {
+  background:linear-gradient(135deg,#211044,#0b0822);
+  border:2px solid #00eaff;
+  border-radius:18px;
+  padding:17px;
+  box-shadow:
+    0 0 12px #00eaff88,
+    0 0 24px #922dff55,
+    inset 0 0 14px #00eaff11;
+  margin-bottom:5px;
+}
+
+#board .player b,
+#finalBoard .player b,
+#setupPlayers .player b {
+  color:#ffffff;
+  font-size:1.05rem;
+  text-shadow:0 0 9px #00eaff88;
+}
+
+#board .score,
+#finalBoard .score {
+  color:#39ff88;
+  font-size:1.35rem;
+  font-weight:1000;
+  text-shadow:0 0 12px #39ff88;
+}
+
+#board .player:first-child {
+  border-color:#ffe45c;
+  box-shadow:0 0 18px #ffe45c88;
+}
+
+#board .player:first-child b::before {
+  content:"👑 ";
+}
+
+#finalBoard .player:first-child {
+  border-color:#ffe45c;
+  box-shadow:0 0 22px #ffe45c99;
+}
+
+#finalBoard .player:first-child b::before {
+  content:"🏆 ";
+}
+
 </style>
 </head>
 <body>
