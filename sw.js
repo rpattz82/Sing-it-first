@@ -1,4 +1,3 @@
-
 const CACHE = "sing-it-first-v06";
 const FILES = [
   "./",
