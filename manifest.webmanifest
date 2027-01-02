@@ -2,8 +2,9 @@
   "name": "Sing It First",
   "short_name": "Sing It First",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#090713",
   "theme_color": "#090713",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "description": "The family-friendly party singing game"
 }
