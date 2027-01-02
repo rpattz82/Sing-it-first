@@ -1,17 +1,5 @@
-SING IT FIRST — BUILD 08
+Sing It First Build 09
 
-Upload all five files in this folder to the root of your GitHub Pages repository,
-replacing the existing files when asked:
-- index.html
-- sw.js
-- manifest.webmanifest
-- icon.svg
-- README.txt (optional; can be kept locally and does not need to be uploaded)
+Upload index.html and sw.js from this package to the root of your GitHub repository, replacing the existing files. Commit directly to main. Keep your existing manifest.webmanifest and icon.svg files unchanged.
 
-Build 08 keeps the Build 07 sound effects and adds:
-- Animated 3-2-1-GO countdown before each challenge
-- Confetti celebration on the winner screen
-- Animated champion reveal
-
-After committing, wait for the GitHub Actions green tick, then open the live game.
-If the old version remains visible, fully close the browser tab and reopen the site.
+Build 09 adds clearer team setup (each team is a shared scoring entry), bonus-point guidance (Easy 1, Medium 2, Hard 3), and sudden-death tie-breaks when a rounds-based game ends level. Build 08 countdown, confetti, champion screen and sound effects are retained.
