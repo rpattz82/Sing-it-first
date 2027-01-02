@@ -202,47 +202,50 @@ hr{border:0;border-top:1px solid #922dff;margin:18px 0}
   text-shadow:0 0 12px #39ff88;
 }
 
-/* SMART NEON LEADERBOARD */
-#board .player,
-#finalBoard .player,
-#setupPlayers .player {
-  background:linear-gradient(135deg,#211044,#0b0822);
-  border:2px solid #00eaff;
-  border-radius:18px;
-  padding:17px;
-  box-shadow:0 0 12px #00eaff66,0 0 22px #922dff44;
-  margin-bottom:8px;
+#board .player:first-child {
+  border-color:#ffe45c;
+  box-shadow:0 0 18px #ffe45c88;
 }
-#board .player b,
-#finalBoard .player b,
-#setupPlayers .player b {
-  color:#fff;
-  font-size:1.05rem;
-  text-shadow:0 0 9px #00eaff88;
+
+#board .player:first-child b::before {
+  content:"👑 ";
 }
-#board .score,
-#finalBoard .score {
-  color:#39ff88;
-  font-size:1.35rem;
-  font-weight:1000;
-  text-shadow:0 0 12px #39ff88;
+
+#finalBoard .player:first-child {
+  border-color:#ffe45c;
+  box-shadow:0 0 22px #ffe45c99;
 }
+
+#finalBoard .player:first-child b::before {
+  content:"🏆 ";
+}
+#board .player:first-child b::before {
+  content:none;
+}
+
+#board .player:first-child {
+  border-color:#00eaff;
+  box-shadow:0 0 12px #00eaff88;
+}
+
 #board .leader-row {
   border-color:#ffe45c;
-  box-shadow:0 0 18px #ffe45c99, inset 0 0 14px #ffe45c18;
+  box-shadow:0 0 20px #ffe45c99;
 }
+
 #board .joint-row {
   border-color:#ff24d6;
-  box-shadow:0 0 18px #ff24d688, inset 0 0 14px #ff24d618;
+  box-shadow:0 0 20px #ff24d688;
 }
-#finalBoard .champion-row {
-  border-color:#ffe45c;
-  box-shadow:0 0 22px #ffe45caa;
-}
+
+/* BUILD 07 SOUND CONTROL */
+.sound-control{display:flex;justify-content:center;margin:12px auto 0}
+.sound-control button{border:1px solid #00eaff;color:#fff;background:#160d2c;box-shadow:0 0 12px #00eaff66}
+.sound-control button[aria-pressed="false"]{opacity:.7;box-shadow:none}
 </style>
 </head>
 <body>
-<header><div class="tag">The family-friendly party singing game</div><h1>SING IT <span>FIRST</span></h1><div class="tag">Beat the buzz. Own the song.</div></header>
+<header><div class="tag">The family-friendly party singing game</div><h1>SING IT <span>FIRST</span></h1><div class="tag">Beat the buzz. Own the song.</div><div class="sound-control"><button class="ghost fit" id="soundToggle" type="button" aria-pressed="true">🔊 Sound ON</button></div></header>
 <main>
 <section class="panel" id="setup">
 <div class="section-kicker">Let the party begin</div><h2>Set up your game</h2>
@@ -278,7 +281,38 @@ hr{border:0;border-top:1px solid #922dff;margin:18px 0}
 <section class="panel hidden" id="winnerScreen"><div class="winner"><div class="cup">🏆</div><div class="tag">Sing It First champion</div><h2 id="winnerName">Winner!</h2><p id="winnerMessage"></p><div id="finalBoard" class="player-list"></div><div class="actions" style="margin-top:20px"><button class="primary" id="rematch">Rematch 🎉</button><button class="ghost" id="winnerSetup">New game setup</button></div></div></section>
 <div class="foot">Sing It First · Family-friendly prompts · Any song, any artist, any era or genre.</div>
 </main>
+
 <script>
+/* BUILD 07: original synthesized game-show sounds */
+let soundsEnabled=true;
+let soundContext=null;
+function playSound(kind){
+  if(!soundsEnabled)return;
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+    soundContext=soundContext||new AudioCtx();
+    if(soundContext.state==="suspended")soundContext.resume();
+    const now=soundContext.currentTime;
+    const patterns={
+      buzz:[[190,0,.16,"square"],[125,.13,.22,"sawtooth"]],
+      correct:[[523,0,.13,"sine"],[659,.12,.13,"sine"],[784,.24,.24,"sine"]],
+      wrong:[[220,0,.18,"triangle"],[165,.16,.28,"triangle"]],
+      win:[[523,0,.16,"sine"],[659,.15,.16,"sine"],[784,.30,.16,"sine"],[1047,.45,.42,"sine"]]
+    };
+    (patterns[kind]||[]).forEach(([freq,delay,duration,type])=>{
+      const osc=soundContext.createOscillator();
+      const gain=soundContext.createGain();
+      osc.type=type;osc.frequency.setValueAtTime(freq,now+delay);
+      gain.gain.setValueAtTime(.0001,now+delay);
+      gain.gain.exponentialRampToValueAtTime(.16,now+delay+.015);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);
+      osc.connect(gain);gain.connect(soundContext.destination);
+      osc.start(now+delay);osc.stop(now+delay+duration+.02);
+    });
+  }catch(e){/* Audio is optional; gameplay must continue if unavailable. */}
+}
+
 const C=["Names","Places","Words","Animals","Feelings","Nature & weather","Food & drink","Colours","Numbers"];
 const seed={
 "Names":["A first name","A surname","A name that is also a place","A name you might give a pet","A famous fictional character's name","A name with three syllables","A name beginning with M","A name that rhymes with day","A nickname","A royal name","A name ending in an a sound","A name from a fairy tale","A family name","A name beginning with J","A name that is also a common word","A name with one syllable","A name that starts and ends with the same letter","A name shared by two famous people","A boy's name","A girl's name","A name from a book","A name from a film","A name beginning with S"],
@@ -292,7 +326,14 @@ const seed={
 "Numbers":["A number","A song with a number in its title","A song about a specific age","A number between one and ten","A pair of something","A number bigger than one hundred","A number in a sports shirt","A number that is also a date","A number with two digits the same","A number you might roll on dice","A number in a famous title","A number that is a multiple of five","A number of minutes in an hour","A number associated with a birthday","A number between fifty and one hundred","A number that comes after twelve","A number of sides on a triangle","A number associated with a dozen","A number you can count on one hand","A square number","A number in a calendar","A number that comes before ten","A number of wheels on a bicycle"]
 };
 const prompts=[];C.forEach((c,ci)=>seed[c].forEach((t,i)=>prompts.push([c,t,["Easy","Medium","Hard"][(i+ci)%3],[1,2,3][(i+ci)%3]])));
-const $=id=>document.getElementById(id);let players=[],round=1,limit=10,target=20,mode="rounds",current,buzzed=null,closed=false,autoNextTimer=null;
+const $=id=>document.getElementById(id);let players=[],round=1,limit=10,target=20,mode="rounds",current,buzzed=null,closed=false;
+$("soundToggle").onclick=()=>{
+  soundsEnabled=!soundsEnabled;
+  $("soundToggle").textContent=soundsEnabled?"🔊 Sound ON":"🔇 Sound OFF";
+  $("soundToggle").setAttribute("aria-pressed",String(soundsEnabled));
+  if(soundsEnabled)playSound("correct");
+};
+
 C.forEach(c=>{let o=document.createElement("option");o.textContent=c;$("category").append(o)});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderSetup(){$("setupPlayers").innerHTML=players.map((p,i)=>`<div class="player"><b>${esc(p.name)}</b><button class="ghost fit" data-del="${i}">×</button></div>`).join("")}
@@ -308,41 +349,25 @@ function render(){
   $("winner").innerHTML=opts;
   $("buzzPlayer").innerHTML=opts;
   $("buzz").disabled=buzzed!==null||closed||!eligible().length;
-
   let sorted=players.slice().sort((a,b)=>b.score-a.score);
   let highest=sorted.length?sorted[0].score:0;
   let leaders=highest>0?sorted.filter(p=>p.score===highest):[];
   $("board").innerHTML=sorted.map((p,i)=>{
     let leader=leaders.includes(p);
     let joint=leader&&leaders.length>1;
-    let crown=leader?(joint?"👑 ":"👑 "):"";
-    let note=joint?" — JOINT LEADER":(leader?" — LEADER":"");
-    return `<div class="player ${leader?"leader-row":""} ${joint?"joint-row":""}"><b>${crown}${i+1}. ${esc(p.name)}${note}</b><span class="score">${p.score} pts</span></div>`;
+    return `<div class="player ${leader?"leader-row":""} ${joint?"joint-row":""}"><b>${leader?(joint?"👑 ":"👑 "):""}${i+1}. ${esc(p.name)}${joint?" — JOINT LEADER":""}</b><span class="score">${p.score} pts</span></div>`;
   }).join("");
 }
 
-function finish(p){
-  closed=true;
-  $("game").classList.add("hidden");
-  $("winnerScreen").classList.remove("hidden");
-  $("winnerName").textContent=p.name;
-  $("winnerMessage").textContent=`Winner with ${p.score} points! What a performance!`;
-  let finalSorted=players.slice().sort((a,b)=>b.score-a.score);
-  let topScore=finalSorted.length?finalSorted[0].score:0;
-  $("finalBoard").innerHTML=finalSorted.map((x,i)=>{
-    let champion=topScore>0&&x.score===topScore;
-    let joint=champion&&finalSorted.filter(y=>y.score===topScore).length>1;
-    return `<div class="player ${champion?"champion-row":""}"><b>${champion?(joint?"👑 ":"🏆 "):""}${i+1}. ${esc(x.name)}${joint?" — JOINT WINNER":""}</b><span class="score">${x.score} pts</span></div>`;
-  }).join("");
-}
+function finish(p){playSound("win");closed=true;$("game").classList.add("hidden");$("winnerScreen").classList.remove("hidden");$("winnerName").textContent=p.name;$("winnerMessage").textContent=`Winner with ${p.score} points! What a performance!`;$("finalBoard").innerHTML=players.slice().sort((a,b)=>b.score-a.score).map((x,i)=>`<div class="player"><b>${i+1}. ${esc(x.name)}</b><span class="score">${x.score} pts</span></div>`).join("")}
 function challenge(){let cat=$("category").value,d=$("difficulty").value,pool=prompts.filter(x=>(cat==="Random"||x[0]===cat)&&(d==="Any"||x[2]===d));current=pool[Math.floor(Math.random()*pool.length)];$("cat").textContent=current[0];$("prompt").textContent=current[1];$("diff").textContent=current[2].toUpperCase();$("diff").className="pill "+current[2].toLowerCase();$("pts").textContent=current[3]+" POINT"+(current[3]>1?"S":"");$("roundLabel").textContent=mode==="rounds"?`Round ${round} of ${limit}`:`Round ${round} · First to ${target}`;buzzed=null;closed=false;$("status").textContent="Waiting for the first buzz.";render()}
-function next(){if(autoNextTimer){clearTimeout(autoNextTimer);autoNextTimer=null}if(mode==="rounds"&&round>=limit){finish(players.slice().sort((a,b)=>b.score-a.score)[0]);return}round++;players.forEach(p=>p.frozen=false);challenge()}
+function next(){if(mode==="rounds"&&round>=limit){finish(players.slice().sort((a,b)=>b.score-a.score)[0]);return}round++;players.forEach(p=>p.frozen=false);challenge()}
 $("start").onclick=()=>{if(players.length<2)return alert("Add at least two players or teams.");mode=$("winMode").value;limit=+$("rounds").value;let v=$("target").value;target=v==="custom"?+$("customTarget").value:+v;if(mode==="score"&&(!Number.isInteger(target)||target<1||target>999))return alert("Choose a target from 1 to 999.");players.forEach(p=>{p.score=0;p.frozen=false});round=1;$("setup").classList.add("hidden");$("winnerScreen").classList.add("hidden");$("game").classList.remove("hidden");challenge()};
 $("next").onclick=()=>{if(!closed&&buzzed!==null&&!confirm("Move to the next round?"))return;next()};
-$("buzz").onclick=()=>{if(buzzed!==null||closed)return;let i=+$("buzzPlayer").value;if(players[i]?.frozen)return;buzzed=i;$("winner").value=String(i);$("status").innerHTML=`<strong>${esc(players[i].name)}</strong> buzzed first. Host, check the answer.`;render()};
+$("buzz").onclick=()=>{if(buzzed!==null||closed)return;playSound("buzz");let i=+$("buzzPlayer").value;if(players[i]?.frozen)return;buzzed=i;$("winner").value=String(i);$("status").innerHTML=`<strong>${esc(players[i].name)}</strong> buzzed first. Host, check the answer.`;render()};
 function chosen(){let i=+$("winner").value;return players[i]&&!players[i].frozen?i:null}
-$("correct").onclick=()=>{let i=chosen();if(i===null)return alert("Choose an eligible player.");players[i].score+=current[3];let p=players[i];$("status").textContent=`${p.name} gets ${current[3]} point(s)! Next challenge in 3 seconds...`;buzzed=null;closed=true;render();if(mode==="score"&&p.score>=target){finish(p);return}if(autoNextTimer)clearTimeout(autoNextTimer);autoNextTimer=setTimeout(()=>{autoNextTimer=null;next()},3000)};
-$("wrong").onclick=()=>{let i=chosen();if(i===null)return alert("Choose an eligible player.");players[i].frozen=true;buzzed=null;$("status").textContent=`${players[i].name} is frozen for this round. Remaining players can buzz.`;render();if(!eligible().length){closed=true;$("status").textContent="Everyone is frozen out. Round over."}};
+$("correct").onclick=()=>{let i=chosen();if(i===null)return alert("Choose an eligible player.");players[i].score+=current[3];let p=players[i];playSound("correct");$("status").textContent=`${p.name} gets ${current[3]} point(s)! Next challenge in 3 seconds...`;buzzed=null;closed=true;render();if(mode==="score"&&p.score>=target){finish(p);return}autoNextTimer=setTimeout(next,3000)};
+$("wrong").onclick=()=>{let i=chosen();if(i===null)return alert("Choose an eligible player.");playSound("wrong");players[i].frozen=true;buzzed=null;$("status").textContent=`${players[i].name} is frozen for this round. Remaining players can buzz.`;render();if(!eligible().length){closed=true;$("status").textContent="Everyone is frozen out. Round over."}};
 $("end").onclick=()=>{closed=true;$("status").textContent="Round ended. Start the next challenge when ready.";render()};
 $("reset").onclick=()=>{players.forEach(p=>p.frozen=false);buzzed=null;closed=false;$("status").textContent="Round reset. Waiting for the first buzz.";render()};
 $("hostTab").onclick=()=>{$("hostView").classList.remove("hidden");$("playerView").classList.add("hidden");$("hostTab").classList.add("active");$("playerTab").classList.remove("active")};
